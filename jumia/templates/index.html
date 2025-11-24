@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>phonestore</title>
+</head>
+<body>
+    <div>
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message.message }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+    <h1>Welcome to the Phone Store</h1>
+    <form method="post" action="/add_phone/">
+        {% csrf_token %}
+        <h1>Add a New Phone</h1>
+        <label for="brand">Brand:</label>
+        <input type="text" id="brand" name="brand"><br><br>
+        <label for="model">Model:</label>
+        <input type="text" id="model" name="model"><br><br>
+        <label for="price">Price:</label>
+        <input type="text" id="price" name="price"><br><br>
+        <label for="stock">Stock:</label>
+        <input type="number" id="stock" name="stock"><br><br>
+        <input type="file" id="image" name="image"><br><br>
+        <input type="submit" value="Add Phone">
+    </form>
+</body>
+</html>
